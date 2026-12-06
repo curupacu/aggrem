@@ -15,7 +15,6 @@ const loadingEl = document.getElementById('hero3d-loading');
 // só "chega ao topo" perto do rodapé.
 const climbTrigger = document.querySelector('main');
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function supportsWebGL() {
     try {
@@ -180,9 +179,7 @@ function initHero3D() {
             scene.add(mountain);
             loadingEl?.classList.add('hidden');
 
-            if (!reduceMotion) {
-                setupScrollCamera();
-            }
+            setupScrollCamera();
         },
         undefined,
         (err) => {
@@ -199,6 +196,8 @@ function initHero3D() {
             end: 'bottom bottom',
             scrub: 0.8,
             onUpdate: (self) => {
+                // "pausar animações" (que já vem ligado com movimento reduzido no sistema)
+                if (document.documentElement.classList.contains('sem-animacao')) return;
                 const t = self.progress;
                 camera.position.copy(camCurve.getPointAt(Math.min(t, 0.999)));
                 const look = new THREE.Vector3().lerpVectors(lookStart, lookEnd, t);

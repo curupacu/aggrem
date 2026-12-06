@@ -38,9 +38,9 @@ button, .button {
     font: inherit;
 }
 
-button:focus, a:focus, input:focus, textarea:focus {
-    outline: 3px solid rgba(155, 62, 255, 0.3);
-    outline-offset: 2px;
+:focus-visible {
+    outline: 3px solid #ffe94d;
+    outline-offset: 3px;
 }
 
 /* ── HEADER ── */
@@ -174,6 +174,7 @@ main,
 
 .hero-3d-loading.hidden {
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
 }
 
@@ -460,7 +461,7 @@ main,
 .carousel-track {
     position: relative;
     width: 100%;
-    height: 460px;
+    height: 28.75rem;
     overflow: hidden;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
@@ -471,12 +472,14 @@ main,
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 0.5s ease;
+    visibility: hidden; /* tira o link do slide escondido da navegação por Tab */
+    transition: opacity 0.5s ease, visibility 0.5s;
     pointer-events: none;
 }
 
 .carousel-slide.active {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
 }
 
@@ -742,12 +745,14 @@ main,
 }
 
 .form-feedback {
-    display: none;
-    margin-top: 1rem;
-    padding: 0.75rem 1rem;
     border-radius: 10px;
     font-size: 0.85rem;
     text-align: center;
+}
+.form-feedback.success,
+.form-feedback.error {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
 }
 .form-feedback.success {
     background: rgba(201, 125, 255, 0.1);
@@ -849,7 +854,7 @@ main,
     text-align: center;
     margin: 0.4rem 0 0;
     font-size: 0.78rem;
-    color: var(--faint);
+    color: var(--muted);
 }
 
 .footer-credit a {
@@ -1132,4 +1137,209 @@ section {
     .projeto-section .card-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* ---------- Acessibilidade ---------- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.pular-conteudo {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 3000;
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    background: #ffe94d;
+    color: #12001f;
+    font-weight: 700;
+    transform: translateY(-200%);
+}
+
+.pular-conteudo:focus {
+    transform: none;
+}
+
+main:focus {
+    outline: none;
+}
+
+.a11y {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 2000;
+}
+
+.a11y-botao {
+    width: 3.25rem;
+    height: 3.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: var(--primary-dark);
+    color: #fff;
+    font-size: 1.6rem;
+    box-shadow: var(--shadow);
+}
+
+.a11y-painel {
+    position: absolute;
+    left: 0;
+    bottom: 4rem;
+    width: min(17rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    display: grid;
+    gap: 0.6rem;
+    padding: 1rem;
+    border-radius: 16px;
+    border: 1px solid rgba(201, 125, 255, 0.4);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.a11y-painel[hidden] {
+    display: none;
+}
+
+.a11y-painel p {
+    margin: 0;
+    font-weight: 700;
+}
+
+.a11y-painel button {
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid rgba(201, 125, 255, 0.35);
+    background: var(--surface2);
+    color: var(--text);
+}
+
+.a11y-painel button[aria-pressed="true"] {
+    background: #ffe94d;
+    color: #12001f;
+    font-weight: 700;
+}
+
+.a11y-fonte {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+}
+
+/* pausar animações */
+html.sem-animacao {
+    scroll-behavior: auto;
+}
+
+html.sem-animacao *,
+html.sem-animacao *::before,
+html.sem-animacao *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+html.sem-animacao .reveal {
+    opacity: 1;
+    transform: none;
+}
+
+/* texto ampliado: as colunas podem encolher e as palavras quebram, para nada vazar da tela */
+html.texto-ampliado body {
+    overflow-wrap: break-word;
+}
+
+html.texto-ampliado .hero-3d {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 1024px) {
+    html.texto-ampliado :is(.about-grid, .contact-grid) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    /* o cabeçalho fixo tomaria a tela inteira */
+    html.texto-ampliado .site-header {
+        position: relative;
+    }
+
+    html.texto-ampliado :is(.hero-text, .about-grid > div:first-child, .about-card, .contact-card, .contact-form) {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    html.texto-ampliado .about-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html.texto-ampliado .hero-text {
+        width: 100%;
+    }
+
+    /* "caminho" precisa caber inteiro na largura do celular */
+    html.texto-ampliado .hero-text h2 {
+        font-size: min(2.5rem, 11vw);
+    }
+}
+
+/* alto contraste: preto, branco e amarelo, sem a montanha ao fundo */
+html.alto-contraste {
+    --bg: #000;
+    --surface: #000;
+    --surface2: #000;
+    --text: #fff;
+    --muted: #fff;
+    --primary: #ffe94d;
+    --primary-light: #ffe94d;
+    --primary-dark: #000;
+}
+
+html.alto-contraste body,
+html.alto-contraste .site-header,
+html.alto-contraste .site-footer,
+html.alto-contraste .slide-caption {
+    background: #000;
+}
+
+html.alto-contraste .mountain-bg,
+html.alto-contraste .hero-3d-loading {
+    display: none;
+}
+
+html.alto-contraste :is(.card, .team-card, .contact-card, .contact-form, .about-card, .projeto-card, .projeto-section, .slide-caption, .a11y-painel, .a11y-painel button, input, textarea),
+html.alto-contraste .about-grid > div:first-child {
+    border: 1px solid #fff;
+}
+
+html.alto-contraste :is(.brand-name, .hero-text h2 .gradient, .about-stat-num) {
+    background: none;
+    color: #ffe94d;
+}
+
+html.alto-contraste :is(.section-subtitle, .team-role, .card-icon, .about-grid strong, .site-footer a, .slide-link, .projeto-intro a) {
+    color: #ffe94d;
+}
+
+html.alto-contraste :is(.site-footer a, .slide-link, .projeto-intro a) {
+    text-decoration: underline;
+}
+
+html.alto-contraste :is(.button.primary, .button.secondary) {
+    background: #ffe94d;
+    color: #000;
+}
+
+html.alto-contraste .a11y-painel button[aria-pressed="true"] {
+    background: #ffe94d;
+    color: #000;
 }

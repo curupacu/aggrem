@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aggrem</title>
     <link rel="stylesheet" href="style.css">
+    <script src="js/acessibilidade.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -21,9 +22,11 @@
     </script>
 </head>
 <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
     <header class="site-header">
         <a class="logo-area" href="#">
-            <svg class="logo-mark" width="37" height="65" viewBox="0 0 37 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="logo-mark" aria-hidden="true" focusable="false" width="37" height="65" viewBox="0 0 37 65" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M2.10297 62.7618L11.103 48.7618M34.103 42.2618V9.26178L11.103 48.7618M34.103 42.2618C32.503 42.2618 11.103 48.7618 11.103 48.7618M34.103 42.2618V63.2618" stroke="url(#navg)" stroke-width="5"/>
                 <defs>
                     <linearGradient id="navg" x1="18.103" y1="9.26178" x2="18.103" y2="63.2618" gradientUnits="userSpaceOnUse">
@@ -39,7 +42,7 @@
             </div>
         </a>
 
-        <nav class="site-nav">
+        <nav class="site-nav" aria-label="Principal">
             <a href="#sobre">Sobre</a>
             <a href="#servicos">Serviços</a>
             <a href="#portfolio">Portfólio</a>
@@ -51,16 +54,17 @@
     <div class="mountain-bg" id="mountain-bg" aria-hidden="true">
         <canvas id="mountain-canvas"></canvas>
     </div>
-    <div class="hero-3d-loading" id="hero3d-loading">
+    <div class="hero-3d-loading" id="hero3d-loading" role="status">
         <span class="hero-3d-spinner"></span> Carregando montanha…
     </div>
 
-    <main>
+    <main id="conteudo" tabindex="-1">
         <section class="hero-3d" id="hero3d">
             <div class="hero-text">
                 <h2 class="reveal">
                     Seu caminho<br>
-                    <span class="gradient"><span id="typed-text"></span><span class="typed-cursor"></span></span>
+                    <span class="sr-only">para evoluir.</span>
+                    <span class="gradient" aria-hidden="true"><span id="typed-text"></span><span class="typed-cursor"></span></span>
                 </h2>
                 <p class="reveal reveal-delay-1">Fazemos projetos personalizados com competência: do jogo que conecta amigos à plataforma que transforma vidas.</p>
 
@@ -80,21 +84,21 @@
             <div class="card-grid">
                 <article class="card">
                     <div class="card-icon">
-                        <i class="fa-solid fa-code"></i>
+                        <i class="fa-solid fa-code" aria-hidden="true"></i>
                     </div>
                     <h4>Desenvolvimento</h4>
                     <p>Sistemas web, aplicativos e plataformas digitais sob medida, adaptados às necessidades do seu público.</p>
                 </article>
                 <article class="card">
                     <div class="card-icon">
-                        <i class="fa-solid fa-lightbulb"></i>
+                        <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
                     </div>
                     <h4>Consultoria</h4>
                     <p>Mapeamos o seu problema e indicamos a solução mais eficiente, com serviços de desenvolvimento de software.</p>
                 </article>
                 <article class="card">
                     <div class="card-icon">
-                        <i class="fa-solid fa-chart-line"></i>
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
                     </div>
                     <h4>Marketing Digital</h4>
                     <p>Cuidamos de campanhas, redes sociais e identidade visual para posicionar sua marca onde seu público está.</p>
@@ -108,8 +112,8 @@
                 <h3>Nossas criações</h3>
             </div>
 
-            <div class="carousel" aria-label="Carrossel de portfólio">
-                <button class="carousel-button prev" aria-label="Anterior">❮</button>
+            <div class="carousel" role="region" aria-roledescription="carrossel" aria-label="Portfólio de projetos">
+                <button class="carousel-button prev" aria-label="Projeto anterior">❮</button>
                 <div class="carousel-track">
                     <article class="carousel-slide active">
                         <div class="slide-visual slide-perfiz">
@@ -118,7 +122,7 @@
                         <div class="slide-caption">
                             <h4>Perfiz</h4>
                             <p>Versão online e multiplayer do clássico jogo Perfil — 751 cartas, 15 temas.</p>
-                            <a href="https://perfil-webapp.web.app/" target="_blank" rel="noopener noreferrer" class="slide-link">Acessar projeto <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            <a href="https://perfil-webapp.web.app/" target="_blank" rel="noopener noreferrer" class="slide-link">Acessar projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                         </div>
                     </article>
                     <article class="carousel-slide">
@@ -128,11 +132,11 @@
                         <div class="slide-caption">
                             <h4>Nocturis</h4>
                             <p>Triagem inteligente que conecta cidadãos a advogados independentes. No ar em nocturis.com.br.</p>
-                            <a href="https://nocturis.com.br" target="_blank" rel="noopener noreferrer" class="slide-link">Acessar projeto <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            <a href="https://nocturis.com.br" target="_blank" rel="noopener noreferrer" class="slide-link">Acessar projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                         </div>
                     </article>
                 </div>
-                <button class="carousel-button next" aria-label="Próximo">❯</button>
+                <button class="carousel-button next" aria-label="Próximo projeto">❯</button>
             </div>
         </section>
 
@@ -219,7 +223,7 @@
             <div class="card-grid">
                 <article class="card projeto-card">
                     <div class="card-icon">
-                        <i class="fa-solid fa-book-open"></i>
+                        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
                     </div>
                     <h4>Relatório final</h4>
                     <p>A monografia completa do projeto, em PDF.</p>
@@ -227,15 +231,15 @@
                 </article>
                 <article class="card projeto-card projeto-pitch">
                     <div class="card-icon">
-                        <i class="fa-solid fa-film"></i>
+                        <i class="fa-solid fa-film" aria-hidden="true"></i>
                     </div>
                     <h4>Pitch</h4>
                     <p>O filme de apresentação da Nocturis, em cerca de 1 minuto e meio.</p>
-                    <video class="projeto-video" src="docs/pitch-nocturis.mp4" poster="img/pitch-capa.jpg" controls preload="none" playsinline></video>
+                    <video class="projeto-video" aria-label="Vídeo do pitch da Nocturis" src="docs/pitch-nocturis.mp4" poster="img/pitch-capa.jpg" controls preload="none" playsinline></video>
                 </article>
                 <article class="card projeto-card">
                     <div class="card-icon">
-                        <i class="fa-brands fa-github"></i>
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
                     </div>
                     <h4>Código aberto</h4>
                     <p>O código-fonte completo no GitHub. Qualquer pessoa pode ler; só a equipe altera. Para atualizar o projeto no futuro, a escola pode pedir acesso à equipe.</p>
@@ -264,14 +268,14 @@
                         </iframe>
                     </div>
                 </div>
-                <form class="contact-form" id="contact-form" novalidate>
+                <form class="contact-form" id="contact-form">
                     <label>
                         Nome
-                        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+                        <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Seu nome" required>
                     </label>
                     <label>
                         Email
-                        <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="seu@email.com" required>
                     </label>
                     <label>
                         Assunto
@@ -282,9 +286,9 @@
                         <textarea rows="4" id="mensagem" name="mensagem" placeholder="Escreva sua mensagem" required></textarea>
                     </label>
                     <button type="submit" id="form-btn" class="button primary" style="width:100%;">
-                        <i class="fa-solid fa-paper-plane"></i> Enviar mensagem
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar mensagem
                     </button>
-                    <div id="form-feedback" class="form-feedback"></div>
+                    <div id="form-feedback" class="form-feedback" role="status"></div>
                 </form>
             </div>
         </section>
@@ -346,6 +350,12 @@
         const phrases = ['para evoluir.', 'para inovar.', 'para crescer.', 'para transformar.'];
         let pi = 0, ci = 0, deleting = false;
         function tick() {
+            if (document.documentElement.classList.contains('sem-animacao')) {
+                el.textContent = phrases[0];
+                pi = 0; ci = phrases[0].length; deleting = true;
+                setTimeout(tick, 500);
+                return;
+            }
             const phrase = phrases[pi];
             if (!deleting) {
                 el.textContent = phrase.slice(0, ++ci);
@@ -397,13 +407,29 @@
         showSlide(currentIndex);
     });
 
+    const carousel = document.querySelector('.carousel');
+
     setInterval(() => {
+        // não troca sozinho com animações pausadas, mouse em cima ou foco do teclado dentro
+        if (document.documentElement.classList.contains('sem-animacao') || carousel.matches(':hover, :focus-within')) return;
         currentIndex = (currentIndex + 1) % slides.length;
         showSlide(currentIndex);
     }, 5000);
 
     showSlide(currentIndex);
 
+</script>
+
+<!-- VLibras: tradutor para Libras do governo federal -->
+<div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+    </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+    if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app');
 </script>
 
 <!-- Firebase -->
@@ -433,8 +459,9 @@
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Enviando...';
             feedback.className = 'form-feedback';
+            feedback.textContent = '';
 
             const data = {
                 nome: form.nome.value.trim(),
@@ -457,7 +484,7 @@
             }
 
             btn.disabled = false;
-            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar mensagem';
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar mensagem';
         });
     })();
 </script>
