@@ -1,11 +1,10 @@
-<svg viewBox="-14 3 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="-14" y="3" width="64" height="64" rx="14" fill="#12081f"/>
-<path d="M2.10297 62.7618L11.103 48.7618M34.103 42.2618V9.26178L11.103 48.7618M34.103 42.2618C32.503 42.2618 11.103 48.7618 11.103 48.7618M34.103 42.2618V63.2618" stroke="url(#g)" stroke-width="6"/>
+<svg viewBox="-12.7 4 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.10297 62.7618L11.103 48.7618M34.103 42.2618V9.26178L11.103 48.7618M34.103 42.2618C32.503 42.2618 11.103 48.7618 11.103 48.7618M34.103 42.2618V63.2618" stroke="url(#g)" stroke-width="7"/>
 <defs>
 <linearGradient id="g" x1="18.103" y1="9.26178" x2="18.103" y2="63.2618" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#e0bbff"/>
-<stop offset="0.5" stop-color="#c97dff"/>
-<stop offset="1" stop-color="#9b3eff"/>
+<stop offset="0" stop-color="#c97dff"/>
+<stop offset="0.5" stop-color="#a64dff"/>
+<stop offset="1" stop-color="#8a2be2"/>
 </linearGradient>
 </defs>
 </svg>
