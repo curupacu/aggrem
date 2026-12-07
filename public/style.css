@@ -1281,15 +1281,6 @@ html.texto-ampliado .hero-3d {
     html.texto-ampliado .about-card {
         grid-template-columns: minmax(0, 1fr);
     }
-
-    html.texto-ampliado .hero-text {
-        width: 100%;
-    }
-
-    /* "caminho" precisa caber inteiro na largura do celular */
-    html.texto-ampliado .hero-text h2 {
-        font-size: min(2.5rem, 11vw);
-    }
 }
 
 /* alto contraste: preto, branco e amarelo, sem a montanha ao fundo */
@@ -1342,4 +1333,17 @@ html.alto-contraste :is(.button.primary, .button.secondary) {
 html.alto-contraste .a11y-painel button[aria-pressed="true"] {
     background: #ffe94d;
     color: #000;
+}
+
+/* celular: a palavra mais comprida do título ("transformar.") precisa caber na tela */
+@media (max-width: 720px) {
+    .hero-text {
+        width: 100%;
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+    }
+
+    .hero-text h2 {
+        font-size: min(2.5rem, 8vw);
+    }
 }
